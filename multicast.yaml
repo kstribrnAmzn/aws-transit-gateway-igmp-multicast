@@ -116,9 +116,10 @@ Resources:
 
     MCastSSMEndpoint:
       Type: AWS::EC2::VPCEndpoint
-      DependsOn: MCastSG
-      DependsOn: MCastSubnetPrivateA
-      DependsOn: MCastSubnetPrivateB
+      DependsOn: 
+        - MCastSG
+        - MCastSubnetPrivateA
+        - MCastSubnetPrivateB
       Properties:
         PrivateDnsEnabled: 'true'
         SecurityGroupIds: [!Ref 'MCastSG']
@@ -133,9 +134,10 @@ Resources:
 
     MCastSSMMessagesEndpoint:
       Type: AWS::EC2::VPCEndpoint
-      DependsOn: MCastSG
-      DependsOn: MCastSubnetPrivateA
-      DependsOn: MCastSubnetPrivateB
+      DependsOn:
+        - MCastSG
+        - MCastSubnetPrivateA
+        - MCastSubnetPrivateB
       Properties:
         PrivateDnsEnabled: 'true'
         SecurityGroupIds: [!Ref 'MCastSG']
@@ -150,9 +152,10 @@ Resources:
 
     MCastEC2MessagesEndpoint:
       Type: AWS::EC2::VPCEndpoint
-      DependsOn: MCastSG
-      DependsOn: MCastSubnetPrivateA
-      DependsOn: MCastSubnetPrivateB
+      DependsOn:
+        - MCastSG
+        - MCastSubnetPrivateA
+        - MCastSubnetPrivateB
       Properties:
         PrivateDnsEnabled: 'true'
         SecurityGroupIds: [!Ref 'MCastSG']
@@ -227,8 +230,9 @@ Resources:
 
     MCastInstance1:
       Type: AWS::EC2::Instance
-      DependsOn: MCastInstanceProfile
-      DependsOn: MCastS3Endpoint # to do its yum install
+      DependsOn: 
+        - MCastInstanceProfile
+        - MCastS3Endpoint # to do its yum install
       Properties:
         IamInstanceProfile: !Ref MCastInstanceProfile
         ImageId: !Ref LatestAmiId
@@ -249,8 +253,9 @@ Resources:
 
     MCastInstance2:
       Type: AWS::EC2::Instance
-      DependsOn: MCastInstanceProfile
-      DependsOn: MCastS3Endpoint # to do its yum install
+      DependsOn: 
+        - MCastInstanceProfile
+        - MCastS3Endpoint # to do its yum install
       Properties:
         IamInstanceProfile: !Ref MCastInstanceProfile
         ImageId: !Ref LatestAmiId
@@ -271,8 +276,9 @@ Resources:
 
     MCastInstance3:
       Type: AWS::EC2::Instance
-      DependsOn: MCastInstanceProfile
-      DependsOn: MCastS3Endpoint # to do its yum install
+      DependsOn: 
+        - MCastInstanceProfile
+        - MCastS3Endpoint # to do its yum install
       Properties:
         IamInstanceProfile: !Ref MCastInstanceProfile
         ImageId: !Ref LatestAmiId
